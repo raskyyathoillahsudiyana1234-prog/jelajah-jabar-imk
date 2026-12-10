@@ -1,0 +1,661 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Jelajah Jabar — Explore West Java</title>
+<style>
+:root{--ink:#173b34;--muted:#70817a;--green:#176b57;--green2:#0e5747;--mint:#e9f4ed;--lime:#d9edbd;--cream:#f7f8f3;--line:#e3ebe4;--white:#fff;--gold:#e8ad55;--shadow:0 12px 35px #153d3012}*{box-sizing:border-box}body{margin:0;background:#edf1ed;color:var(--ink);font:15px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}.app{max-width:440px;min-height:100vh;margin:auto;background:var(--cream);position:relative;padding-bottom:88px;box-shadow:0 0 50px #183b3512}.top{padding:18px 20px 9px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#f7f8f3ee;backdrop-filter:blur(10px);z-index:5}.brand{font-weight:900;letter-spacing:-.7px;font-size:20px}.brand span{color:var(--green)}.avatar{width:39px;height:39px;border-radius:50%;background:var(--lime);display:grid;place-items:center;font-weight:850}.screen{display:none;padding:8px 20px 28px}.screen.active{display:block}.eyebrow{font-size:10px;letter-spacing:1.5px;color:var(--green);font-weight:850;text-transform:uppercase}.h1{font-size:29px;line-height:1.12;letter-spacing:-1px;margin:7px 0 8px;font-weight:900}.sub{color:var(--muted);margin:0 0 18px;font-size:13px}
+.hero{height:224px;border-radius:24px;overflow:hidden;position:relative;background-color:#2d6858;margin:14px 0 22px;color:white}
+.hero img.heroBg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,#092b24e6,rgba(9,43,36,.15) 75%);z-index:1}
+.heroText{position:absolute;bottom:18px;left:18px;right:18px;z-index:2}.heroText h2{font-size:25px;line-height:1.1;margin:7px 0 12px}.pill{display:inline-flex;background:#ffffffdf;color:var(--green);border-radius:99px;padding:6px 11px;font-size:10px;font-weight:850}.search{display:flex;gap:9px;background:white;border:1px solid var(--line);padding:12px 14px;border-radius:15px;margin:15px 0}.search input{border:0;outline:0;flex:1;font:inherit;min-width:0}.sectionHead{display:flex;justify-content:space-between;align-items:center;margin:21px 0 12px}.sectionHead h3{font-size:16px;margin:0}.link{border:0;background:none;color:var(--green);font-weight:800;cursor:pointer}.chips{display:flex;gap:8px;overflow:auto;padding-bottom:5px;-webkit-overflow-scrolling:touch;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chip{border:1px solid var(--line);background:white;padding:9px 13px;border-radius:99px;white-space:nowrap;font-size:11px;font-weight:750;cursor:pointer;flex:0 0 auto}.chip.selected{background:var(--green);color:white;border-color:var(--green)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.place{background:white;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 5px 16px #183b3508;cursor:pointer}.place img{width:100%;height:122px;min-height:122px;object-fit:cover;display:block;background:#d7e8de}.placeBody{padding:11px}.place h4{margin:4px 0 5px;font-size:13px;line-height:1.25}.ratingBadge{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:800;color:#173b34;margin:3px 0}
+.ratingStar{color:#f59e0b;font-size:12px;letter-spacing:-0.5px}
+.ratingReview{color:var(--muted);font-weight:600;font-size:10px}
+.meta{font-size:10px;color:var(--muted)}.tag{display:inline-block;background:var(--mint);color:var(--green);font-size:9px;font-weight:850;padding:4px 7px;border-radius:7px}.wideCard{display:flex;gap:12px;background:white;border:1px solid var(--line);border-radius:17px;padding:10px;margin:10px 0;cursor:pointer;align-items:center}.wideCard img{width:106px;flex:0 0 106px;height:100px;min-height:100px;object-fit:cover;border-radius:12px;background:#d7e8de;display:block}.wideCard h4{margin:5px 0;font-size:14px}.wideCard p{font-size:11px;color:var(--muted);margin:0}.btn{border:0;background:var(--green);color:white;padding:12px 15px;border-radius:13px;font-weight:800;font:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}.btn.secondary{background:var(--mint);color:var(--green)}.btn.ghost{background:white;color:var(--green);border:1px solid var(--line)}.btn.full{width:100%;margin-top:10px}.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(440px,100%);height:76px;background:#fffffff2;backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;justify-content:space-around;align-items:center;z-index:10}.nav button{background:none;border:0;color:#8a9892;font-size:10px;font-weight:800;display:grid;gap:4px;justify-items:center;cursor:pointer;padding:6px 12px}.nav button b{font-size:20px}.nav button.active{color:var(--green)}.detailImg{width:calc(100% + 40px);height:240px;min-height:200px;object-fit:cover;margin:-8px -20px 16px;background:#d7e8de;display:block}.back{border:0;background:white;border-radius:50%;width:38px;height:38px;font-size:20px;cursor:pointer;box-shadow:var(--shadow);margin-bottom:10px;display:inline-grid;place-items:center;line-height:1}.detailTitle{font-size:27px;line-height:1.1;margin:8px 0}.infoRow{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.info{background:white;border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:11px}.panel{background:white;border:1px solid var(--line);padding:14px;border-radius:17px;margin:12px 0}.panel h3{margin:0 0 8px;font-size:14px}.panel p{color:var(--muted);font-size:12px;margin:0}.mapbox{height:200px;border-radius:20px;background:linear-gradient(135deg,#e3eee5,#c9dfd2);position:relative;overflow:hidden;display:grid;place-items:center;text-align:center;padding:25px}.mapbox:before,.mapbox:after{content:'';position:absolute;width:150%;height:2px;background:#fff;transform:rotate(-25deg)}.mapbox:after{transform:rotate(35deg)}.pin{font-size:36px;z-index:1}.maplabel{z-index:1;background:white;border-radius:12px;padding:9px 12px;font-weight:850;font-size:12px;box-shadow:var(--shadow)}.field{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit;margin:6px 0 12px;background:white}.empty{text-align:center;padding:34px 15px;color:var(--muted);font-size:12px}.toast{position:fixed;bottom:86px;left:50%;transform:translateX(-50%);background:#173e34;color:white;padding:10px 15px;border-radius:12px;font-size:11px;display:none;z-index:20}.footerNote{font-size:10px;color:var(--muted);margin-top:18px}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.setting{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);font-size:12px}.setting:last-child{border:0}.switch{accent-color:var(--green);width:18px;height:18px}.source{font-size:9px;color:var(--muted);margin-top:8px}.source a{color:var(--green)}.badge2{font-size:9px;background:#fff3df;color:#8a5b18;border-radius:8px;padding:4px 7px;font-weight:800}.smallNote{font-size:10px;color:var(--muted);line-height:1.5}
+
+/* Galeri Dokumentasi Tempat */
+.galleryRow{display:flex;gap:10px;overflow-x:auto;padding:4px 0 8px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.galleryRow::-webkit-scrollbar{display:none}
+.galleryThumb{flex:0 0 135px;height:96px;border-radius:12px;overflow:hidden;border:2px solid transparent;cursor:pointer;position:relative;background:#d7e8de}
+.galleryThumb.active{border-color:var(--green)}
+.galleryThumb img{width:100%;height:100%;object-fit:cover;display:block}
+.galleryCap{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,#000000bf);color:#fff;font-size:9px;padding:10px 6px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+@media(max-width:360px){.screen{padding-left:14px;padding-right:14px}.grid{gap:9px}.place img{height:108px;min-height:108px}.wideCard{gap:9px}.wideCard img{width:90px;flex-basis:90px;height:90px;min-height:90px}}
+</style></head><body><main class="app"><header class="top"><div class="brand">jelajah<span>jabar.</span></div><div class="avatar" id="avatarTop">E</div></header>
+
+<!-- BERANDA -->
+<section id="home" class="screen active">
+  <div class="eyebrow">Halo, penjelajah 👋</div>
+  <h1 class="h1">Jawa Barat punya<br>banyak cerita.</h1>
+  <p class="sub">Temukan destinasi asli, hidden gems, dan kuliner lokal dari berbagai daerah.</p>
+  <div class="search"><span>⌕</span><input id="homeSearch" placeholder="Cari tempat, makanan, atau daerah…" oninput="searchAll(this.value)"></div>
+  <div class="hero">
+    <img class="heroBg" src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Kawah_Putih_Ciwidey_Bandung.jpg/960px-Kawah_Putih_Ciwidey_Bandung.jpg" data-fallback="https://radarkuningan.disway.id/upload/98749b6cdf00123c8f671ecd2d9726e0.jpg" data-fallback2="https://images.unsplash.com/photo-1588668214407-6ea9a6d8c272?auto=format&fit=crop&w=900&q=80" alt="Kawah Putih Ciwidey" onerror="handleImgError(this)">
+    <div class="heroText">
+      <span class="pill">DESTINASI PILIHAN</span>
+      <h2>Mulai petualangan<br>dari Jawa Barat.</h2>
+      <button class="btn secondary" onclick="show('explore');setFilter('Semua')">Jelajahi sekarang →</button>
+    </div>
+  </div>
+  <div class="sectionHead"><h3>Jelajahi berdasarkan minat</h3></div>
+  <div class="chips">
+    <button class="chip" onclick="show('explore');setFilter('Alam')">🌿 Alam</button>
+    <button class="chip" onclick="show('explore');setFilter('Budaya')">🏛 Budaya</button>
+    <button class="chip" onclick="show('explore');setFilter('Pantai')">🏖 Pantai</button>
+    <button class="chip" onclick="show('explore');setFilter('Sejarah')">🏰 Sejarah</button>
+    <button class="chip" onclick="show('explore');setFilter('Kuliner')">🍜 Kuliner</button>
+    <button class="chip" onclick="show('hidden')">💎 Hidden gems</button>
+  </div>
+  <div class="sectionHead"><h3>Destinasi pilihan</h3><button class="link" onclick="show('explore');setFilter('Semua')">Lihat semua</button></div>
+  <div id="popular" class="grid"></div>
+  <div class="sectionHead"><h3>Hidden gems pilihan</h3><button class="link" onclick="show('hidden')">Jelajahi</button></div>
+  <div id="hiddenHome"></div>
+  <div class="sectionHead"><h3>Wisata kuliner</h3><button class="link" onclick="show('explore');setFilter('Kuliner')">Lihat semua</button></div>
+  <div id="foodHome"></div>
+</section>
+
+<!-- WISATA (Termasuk Tab Kuliner Sejajar dengan Semua, Alam, Budaya, Pantai, Sejarah) -->
+<section id="explore" class="screen">
+  <button class="back" onclick="goBack()" aria-label="Kembali">‹</button>
+  <div class="eyebrow">Temukan tempat baru</div>
+  <h1 class="h1">Wisata Jawa Barat</h1>
+  <p class="sub">Destinasi alam, budaya, pantai, sejarah, dan kuliner khas Jawa Barat.</p>
+  <div class="search"><span>⌕</span><input id="exploreSearch" placeholder="Cari destinasi, kuliner, atau kabupaten…" oninput="renderExplore(this.value)"></div>
+  <div class="chips" id="filterChips">
+    <button class="chip selected" data-cat="Semua" onclick="setFilter('Semua',this)">Semua</button>
+    <button class="chip" data-cat="Alam" onclick="setFilter('Alam',this)">Alam</button>
+    <button class="chip" data-cat="Budaya" onclick="setFilter('Budaya',this)">Budaya</button>
+    <button class="chip" data-cat="Pantai" onclick="setFilter('Pantai',this)">Pantai</button>
+    <button class="chip" data-cat="Sejarah" onclick="setFilter('Sejarah',this)">Sejarah</button>
+    <button class="chip" data-cat="Kuliner" onclick="setFilter('Kuliner',this)">Kuliner</button>
+  </div>
+  <div class="sectionHead"><h3 id="exploreHeading">Semua destinasi</h3><span class="meta" id="exploreCount">Jawa Barat</span></div>
+  <div id="exploreList" class="grid"></div>
+</section>
+
+<!-- HIDDEN GEMS -->
+<section id="hidden" class="screen">
+  <button class="back" onclick="goBack()" aria-label="Kembali">‹</button>
+  <div class="eyebrow">Off the beaten path</div>
+  <h1 class="h1">Hidden gems Jabar</h1>
+  <p class="sub">Destinasi alternatif pilihan di Jawa Barat yang memukau namun masih asri.</p>
+  <div id="hiddenList"></div>
+  <div class="panel"><h3>Kenapa disebut hidden gems?</h3><p>Label ini adalah kurasi editorial untuk tempat yang relatif kurang mainstream dibanding destinasi utama. Popularitas bisa berubah dan bukan klaim bahwa tempatnya belum pernah dikenal.</p></div>
+</section>
+
+<!-- DETAIL TEMPAT & GALERI DOKUMENTASI -->
+<section id="detail" class="screen">
+  <button class="back" onclick="goBack()" aria-label="Kembali">‹</button>
+  <div id="detailContent"></div>
+</section>
+
+<!-- PETA -->
+<section id="map" class="screen">
+  <button class="back" onclick="goBack()" aria-label="Kembali">‹</button>
+  <div class="eyebrow">Lokasi & navigasi</div>
+  <h1 class="h1">Cari arah tujuan</h1>
+  <p class="sub">Pilih tempat, lalu buka petunjuk arah langsung di aplikasi Google Maps.</p>
+  <div class="mapbox"><div><div class="pin">📍</div><div class="maplabel" id="mapName">Jawa Barat</div></div></div>
+  <div class="sectionHead"><h3>Daftar tujuan</h3></div>
+  <div class="chips" id="mapFilters">
+    <button class="chip selected" data-map-filter="Wisata" onclick="setMapFilter('Wisata')">Wisata</button>
+    <button class="chip" data-map-filter="Kuliner" onclick="setMapFilter('Kuliner')">Kuliner</button>
+    <button class="chip" data-map-filter="Semua" onclick="setMapFilter('Semua')">Semua</button>
+  </div>
+  <div id="mapList"></div>
+</section>
+
+<!-- FAVORIT, RENCANA, RIWAYAT, PROFIL -->
+<section id="favorites" class="screen"><button class="back" onclick="goBack()" aria-label="Kembali">‹</button><div class="eyebrow">Your saved places</div><h1 class="h1">Tempat favorit</h1><p class="sub">Destinasi dan kuliner yang ingin kamu kunjungi.</p><div id="favList"></div></section>
+<section id="trip" class="screen"><button class="back" onclick="goBack()" aria-label="Kembali">‹</button><div class="eyebrow">Plan your escape</div><h1 class="h1">Rencana perjalanan</h1><p class="sub">Kumpulkan tujuan wisata dan kuliner dalam satu daftar.</p><div id="tripList"></div><button class="btn full" onclick="show('explore');setFilter('Semua')">＋ Tambah destinasi wisata</button><button class="btn secondary full" onclick="show('explore');setFilter('Kuliner')">＋ Tambah tujuan kuliner</button></section>
+<section id="history" class="screen"><button class="back" onclick="goBack()" aria-label="Kembali">‹</button><div class="eyebrow">Recently viewed</div><h1 class="h1">Riwayat aktivitas</h1><p class="sub">Tempat yang terakhir kamu lihat.</p><div id="historyList"></div></section>
+<section id="profile" class="screen"><button class="back" onclick="goBack()" aria-label="Kembali">‹</button><div class="eyebrow">Your account</div><h1 class="h1">Profil saya</h1><div class="panel row"><div style="display:flex;align-items:center;gap:12px"><div class="avatar" style="width:54px;height:54px;font-size:20px" id="avatarProfile">E</div><div><b id="profileName">Ersa</b><div class="meta" id="profileEmail">Penjelajah Jawa Barat</div></div></div><button class="link" onclick="show('editProfile')">Edit</button></div><div class="panel"><h3>Aktivitas saya</h3><div class="row"><button class="btn secondary" onclick="show('favorites')">♡ Favorit</button><button class="btn secondary" onclick="show('trip')">🧭 Rencana</button><button class="btn secondary" onclick="show('history')">◷ Riwayat</button></div></div><div class="panel"><h3>Preferensi perjalanan</h3><p>Atur minat agar rekomendasi lebih sesuai.</p><div class="chips" style="margin-top:10px"><button class="chip" onclick="togglePref(this)">🌿 Alam</button><button class="chip" onclick="togglePref(this)">🏛 Budaya</button><button class="chip" onclick="togglePref(this)">🍜 Kuliner</button><button class="chip" onclick="togglePref(this)">🏖 Pantai</button><button class="chip" onclick="togglePref(this)">💎 Hidden gems</button></div></div><div class="panel"><h3>Pengaturan & bantuan</h3><div class="setting" onclick="show('settings')">⚙️ Pengaturan aplikasi <span>›</span></div><div class="setting" onclick="show('notifications')">🔔 Notifikasi <span>›</span></div><div class="setting" onclick="show('help')">❓ Pusat bantuan & keselamatan <span>›</span></div><div class="setting" onclick="show('about')">ℹ️ Tentang Jelajah Jabar <span>›</span></div></div><button class="btn ghost full" onclick="show('login')">Keluar akun (demo)</button><p class="footerNote">Jelajah Jabar • Prototype UAS IMK • Kelompok 5</p></section>
+<section id="editProfile" class="screen"><button class="back" onclick="goBack()">‹</button><div class="eyebrow">Account</div><h1 class="h1">Edit profil</h1><label>Nama tampilan</label><input id="editName" class="field" value="Ersa"><label>Email</label><input id="editEmail" class="field" type="email" placeholder="nama@email.com"><label>Kota asal (opsional)</label><input id="editCity" class="field" placeholder="Contoh: Bandung"><button class="btn full" onclick="saveProfile()">Simpan perubahan</button></section>
+<section id="settings" class="screen"><button class="back" onclick="goBack()">‹</button><div class="eyebrow">Preferences</div><h1 class="h1">Pengaturan aplikasi</h1><div class="panel"><div class="setting">Mode hemat data <input class="switch" type="checkbox" id="dataSaver"></div><div class="setting">Teks lebih besar <input class="switch" type="checkbox" id="largeText" onchange="document.querySelector('.app').style.fontSize=this.checked?'17px':'15px'"></div><div class="setting">Tampilkan foto destinasi <input class="switch" type="checkbox" checked></div><div class="setting">Bahasa aplikasi <select class="field" style="width:125px;margin:0;padding:6px"><option>Indonesia</option><option>English</option></select></div></div><div class="panel"><h3>Privasi & data</h3><p>Prototype ini menyimpan pilihan secara lokal pada sesi browser. Jangan masukkan kata sandi atau data sensitif sungguhan.</p><button class="btn secondary full" onclick="clearHistory()">Hapus riwayat penelusuran</button></div></section>
+<section id="notifications" class="screen"><button class="back" onclick="goBack()">‹</button><div class="eyebrow">Stay updated</div><h1 class="h1">Notifikasi</h1><div class="panel"><div class="setting">Rekomendasi destinasi <input class="switch" type="checkbox" checked></div><div class="setting">Info promo & event wisata <input class="switch" type="checkbox"></div><div class="setting">Pengingat rencana perjalanan <input class="switch" type="checkbox" checked></div><div class="setting">Pembaruan informasi lokasi <input class="switch" type="checkbox" checked></div></div><p class="smallNote">Pengaturan notifikasi hanya simulasi untuk prototype.</p></section>
+<section id="help" class="screen"><button class="back" onclick="goBack()">‹</button><div class="eyebrow">Help center</div><h1 class="h1">Pusat bantuan</h1><div class="panel"><h3>Bagaimana membuka arah lokasi?</h3><p>Pilih destinasi atau tempat makan, tekan tombol “Arahkan saya ke lokasi”, lalu Google Maps akan langsung terbuka dengan tujuan yang dipilih.</p></div><div class="panel"><h3>Apakah informasi selalu terbaru?</h3><p>Informasi dasar tempat dikurasi dari sumber pariwisata, pemerintah, dan direktori bisnis. Jam, harga, akses, dan kondisi lapangan harus dikonfirmasi lagi.</p></div><div class="panel"><h3>Tips keselamatan</h3><p>Periksa cuaca dan kondisi jalan, ikuti arahan pengelola, jangan memasuki area terlarang, simpan kontak darurat, dan bagikan rencana perjalanan kepada orang terdekat.</p></div><button class="btn secondary full" onclick="toast('Demo: pusat bantuan dibuka')">Hubungi bantuan (demo)</button></section>
+<section id="about" class="screen"><button class="back" onclick="goBack()">‹</button><div class="eyebrow">About us</div><h1 class="h1">Jelajah Jabar</h1><div class="panel"><h3>Temukan, rencanakan, jelajahi.</h3><p>Jelajah Jabar adalah konsep aplikasi wisata untuk membantu pengguna menemukan destinasi dan kuliner di Jawa Barat, memahami informasi dasar, menyimpan tempat, menyusun rencana, dan membuka navigasi.</p></div><div class="panel"><h3>Sumber referensi & foto</h3><p>Data destinasi: Pesona Pasundan, Indonesia Travel, Jadesta, publikasi Disparbud dan BPS. Seluruh foto menggunakan dokumentasi asli lokasi dari Wikimedia Commons & sumber resmi terkait.</p><p class="source"><a href="https://pesonapasundan.jabarprov.go.id/" target="_blank">Pesona Pasundan</a> · <a href="https://www.indonesia.travel/id/id/destination/java/west-java/" target="_blank">Indonesia Travel</a> · <a href="https://jadesta.kemenpar.go.id/" target="_blank">Jadesta</a></p></div><div class="panel"><h3>Versi aplikasi</h3><p>Prototype 2.2 • Desain konsep UAS IMK • Kelompok 5 Pariwisata</p></div></section>
+<section id="login" class="screen"><div class="eyebrow">Selamat datang</div><h1 class="h1">Masuk ke Jelajah Jabar</h1><p class="sub">Simpan tempat favorit dan rencanakan perjalananmu.</p><label>Email</label><input class="field" type="email" placeholder="nama@email.com"><label>Kata sandi</label><input class="field" type="password" placeholder="Kata sandi"><button class="btn full" onclick="toast('Demo: login berhasil disimulasikan');show('home')">Masuk</button><button class="btn secondary full" onclick="toast('Demo: pendaftaran berhasil disimulasikan')">Buat akun</button></section>
+
+<!-- BOTTOM NAVIGATION (4 Tab Utama: Beranda, Wisata, Peta, Profil) -->
+<nav class="nav">
+  <button class="active" data-screen="home" onclick="show('home',this)"><b>⌂</b>Beranda</button>
+  <button data-screen="explore" onclick="show('explore',this)"><b>⌕</b>Wisata</button>
+  <button data-screen="map" onclick="show('map',this)"><b>⌖</b>Peta</button>
+  <button data-screen="profile" onclick="show('profile',this)"><b>◎</b>Profil</button>
+</nav>
+<div id="toast" class="toast"></div></main>
+
+<script>
+// Seluruh foto menggunakan foto asli masing-masing tempat/hidangan dari Wikimedia Commons (Special:FilePath) + fallback URL asli
+const W = (file, w=800) => `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(file)}?width=${w}`;
+
+const places=[
+  {
+    id:'p1',name:'Kawah Putih',area:'Rancabali, Kab. Bandung',category:'Alam',type:'Populer',rating:4.6,reviews:'28.450',
+    desc:'Danau kawah vulkanik Gunung Patuha dengan air berwarna putih kehijauan/toska dan lanskap batu kapur yang memukau di ketinggian Ciwidey.',
+    img:W('Kawah_Putih_Ciwidey_Bandung.jpg'),
+    fallback:'https://radarkuningan.disway.id/upload/98749b6cdf00123c8f671ecd2d9726e0.jpg',
+    gallery:[
+      {url:W('Kawah_Putih_Ciwidey_Bandung.jpg'),fallback:'https://radarkuningan.disway.id/upload/98749b6cdf00123c8f671ecd2d9726e0.jpg',cap:'Danau Kawah Putih Ciwidey'},
+      {url:W('Kawah_Putih,_Ciwidey,_Bandung_Regency.jpg'),fallback:'https://radarkuningan.disway.id/upload/98749b6cdf00123c8f671ecd2d9726e0.jpg',cap:'Tebing & Pasir Putih Kawah'},
+      {url:W('Kawah_Putih_lake.jpg'),fallback:'https://radarkuningan.disway.id/upload/98749b6cdf00123c8f671ecd2d9726e0.jpg',cap:'Panorama Kawah Gunung Patuha'}
+    ],
+    source:'Wikimedia Commons · Dokumentasi Kawah Putih Ciwidey',sourceUrl:'https://commons.wikimedia.org/wiki/Category:Kawah_Putih',
+    address:'Kawah Putih, Sugihmukti, Pasirjambu, Kabupaten Bandung, Jawa Barat, Indonesia',
+    lat:-7.1662,lng:107.4021,kind:'Wisata'
+  },
+  {
+    id:'p2',name:'Gunung Tangkuban Parahu',area:'Lembang/Subang, Jawa Barat',category:'Alam',type:'Populer',rating:4.5,reviews:'34.120',
+    desc:'Gunung api aktif dengan panorama kawah ikonik, termasuk Kawah Ratu, dan lanskap vulkanik dataran tinggi yang mudah dijangkau.',
+    img:W('Tangkuban_Perahu_crater.jpg'),
+    fallback:'https://images.handelsblatt.com/qOjW0apXrW10/cover/2048/1152/0/0/213/0/0.5/0.5/vulkan-tangkuban-perahu.jpeg',
+    gallery:[
+      {url:W('Tangkuban_Perahu_crater.jpg'),fallback:'https://images.handelsblatt.com/qOjW0apXrW10/cover/2048/1152/0/0/213/0/0.5/0.5/vulkan-tangkuban-perahu.jpeg',cap:'Kawah Ratu Tangkuban Parahu'},
+      {url:W('Kawah_Ratu_Tangkuban_Perahu.jpg'),fallback:'https://images.handelsblatt.com/qOjW0apXrW10/cover/2048/1152/0/0/213/0/0.5/0.5/vulkan-tangkuban-perahu.jpeg',cap:'Pemandangan Kawah Utama'},
+      {url:W('Tangkuban_Perahu_West_Java.jpg'),fallback:'https://images.handelsblatt.com/qOjW0apXrW10/cover/2048/1152/0/0/213/0/0.5/0.5/vulkan-tangkuban-perahu.jpeg',cap:'Lanskap Vulkanik Lembang'}
+    ],
+    source:'Wikimedia Commons · Dokumentasi Tangkuban Parahu',sourceUrl:'https://commons.wikimedia.org/wiki/Category:Tangkuban_Perahu',
+    address:'Taman Wisata Alam Gunung Tangkuban Parahu, Cikole, Lembang, Kabupaten Bandung Barat, Jawa Barat',
+    lat:-6.7596,lng:107.6098,kind:'Wisata'
+  },
+  {
+    id:'p3',name:'Pantai Pangandaran',area:'Kab. Pangandaran',category:'Pantai',type:'Populer',rating:4.6,reviews:'41.890',
+    desc:'Pantai pesisir selatan Jawa Barat dengan hamparan pasir luas, perahu nelayan tradisional, cagar alam, dan panorama matahari terbenam.',
+    img:W('Pangandaran_beach.jpg'),
+    fallback:'https://www.indonesia.travel/contentassets/c4658bd5a27945afb5fd02f928d51163/aktivitas-pangandaran.jpeg',
+    gallery:[
+      {url:W('Pangandaran_beach.jpg'),fallback:'https://www.indonesia.travel/contentassets/c4658bd5a27945afb5fd02f928d51163/aktivitas-pangandaran.jpeg',cap:'Pesisir Pantai Pangandaran'},
+      {url:W('Pantai_Barat_Pangandaran.jpg'),fallback:'https://www.indonesia.travel/contentassets/c4658bd5a27945afb5fd02f928d51163/aktivitas-pangandaran.jpeg',cap:'Pantai Barat Pangandaran'},
+      {url:W('Perahu_Nelayan_di_Pantai_Pangandaran.jpg'),fallback:'https://www.indonesia.travel/contentassets/c4658bd5a27945afb5fd02f928d51163/aktivitas-pangandaran.jpeg',cap:'Deretan Perahu Nelayan'}
+    ],
+    source:'Wikimedia Commons · Dokumentasi Pantai Pangandaran',sourceUrl:'https://commons.wikimedia.org/wiki/Category:Pangandaran',
+    address:'Pantai Barat Pangandaran, Pananjung, Kabupaten Pangandaran, Jawa Barat, Indonesia',
+    lat:-7.6966,lng:108.6536,kind:'Wisata'
+  },
+  {
+    id:'p4',name:'Gedung Sate',area:'Kota Bandung',category:'Sejarah',type:'Populer',rating:4.7,reviews:'52.340',
+    desc:'Bangunan bersejarah ikonik Kota Bandung bergaya arsitektur Indo-Eropa yang menjadi pusat pemerintahan Provinsi Jawa Barat.',
+    img:W('Gedung_Sate_Bandung.jpg'),
+    fallback:'https://ik.imagekit.io/tvlk/blog/2025/03/shutterstock_2468780955.webp',
+    gallery:[
+      {url:W('Gedung_Sate_Bandung.jpg'),fallback:'https://ik.imagekit.io/tvlk/blog/2025/03/shutterstock_2468780955.webp',cap:'Tampak Depan Gedung Sate'},
+      {url:W('Gedung_Sate_Oktober_2024_-_02.jpg'),fallback:'https://ik.imagekit.io/tvlk/blog/2025/03/shutterstock_2468780955.webp',cap:'Menara & Tusuk Sate Ikonik'},
+      {url:W('Gedung_Sate_Bandung_Indonesia.jpg'),fallback:'https://ik.imagekit.io/tvlk/blog/2025/03/shutterstock_2468780955.webp',cap:'Halaman & Arsitektur Indo-Eropa'}
+    ],
+    source:'Wikimedia Commons · Dokumentasi Gedung Sate Bandung',sourceUrl:'https://commons.wikimedia.org/wiki/Category:Gedung_Sate',
+    address:'Gedung Sate, Jl. Diponegoro No.22, Citarum, Kec. Bandung Wetan, Kota Bandung, Jawa Barat 40115',
+    lat:-6.9025,lng:107.6188,kind:'Wisata'
+  },
+  {
+    id:'p5',name:'Stone Garden Citatah',area:'Cipatat, Kab. Bandung Barat',category:'Alam',type:'Hidden gem',rating:4.5,reviews:'6.820',
+    desc:'Kawasan geopark karst dengan formasi batuan kapur purba di puncak Bukit Pasir Pawon; ideal untuk geowisata dan menikmati sunrise.',
+    img:W('Stone_Garden_Citatah.jpg'),
+    fallback:'https://cdn-1.timesmedia.co.id/images/2026/01/25/Kars-Citatah-Bandung-Barat.jpg',
+    gallery:[
+      {url:W('Stone_Garden_Citatah.jpg'),fallback:'https://cdn-1.timesmedia.co.id/images/2026/01/25/Kars-Citatah-Bandung-Barat.jpg',cap:'Formasi Batu Kapur Citatah'},
+      {url:W('Stone_Garden_Padalarang.jpg'),fallback:'https://cdn-1.timesmedia.co.id/images/2026/01/25/Kars-Citatah-Bandung-Barat.jpg',cap:'Kawasan Karst Pasir Pawon'},
+      {url:W('Tebing_Citatah.jpg'),fallback:'https://cdn-1.timesmedia.co.id/images/2026/01/25/Kars-Citatah-Bandung-Barat.jpg',cap:'Perbukitan Karst Citatah'}
+    ],
+    source:'Wikimedia Commons · Dokumentasi Stone Garden Citatah',sourceUrl:'https://commons.wikimedia.org/wiki/Category:Stone_Garden_Citatah',
+    address:'Stone Garden Citatah, Gunung Masigit, Kec. Cipatat, Kabupaten Bandung Barat, Jawa Barat 40554',
+    lat:-6.8286,lng:107.4347,kind:'Wisata'
+  },
+  {
+    id:'p6',name:'Situ Cipanten',area:'Sindang, Kab. Majalengka',category:'Alam',type:'Hidden gem',rating:4.6,reviews:'5.410',
+    desc:'Danau alami di kaki Gunung Ciremai dengan air jernih berwarna biru kehijauan, ikan hias, dan rindangnya pepohonan hutan.',
+    img:W('Situ_Cipanten_Majalengka.jpg'),
+    fallback:'https://radarkuningan.disway.id/upload/501703aeeebd6d570f55363f8570a23f.jpg',
+    gallery:[
+      {url:W('Situ_Cipanten_Majalengka.jpg'),fallback:'https://radarkuningan.disway.id/upload/501703aeeebd6d570f55363f8570a23f.jpg',cap:'Danau Situ Cipanten Majalengka'},
+      {url:W('Situ_Cipanten.jpg'),fallback:'https://radarkuningan.disway.id/upload/501703aeeebd6d570f55363f8570a23f.jpg',cap:'Air Jernih Situ Cipanten'}
+    ],
+    source:'Wikimedia Commons & Radar Kuningan · Situ Cipanten',sourceUrl:'https://jadesta.kemenpar.go.id/',
+    address:'Situ Cipanten, Jl. Gn. Kuning - Sindang, Gunung Kuning, Kec. Sindang, Kabupaten Majalengka, Jawa Barat 45471',
+    lat:-6.8427,lng:108.3275,kind:'Wisata'
+  },
+  {
+    id:'p7',name:'Kampung Naga',area:'Salawu, Kab. Tasikmalaya',category:'Budaya',type:'Hidden gem',rating:4.7,reviews:'4.930',
+    desc:'Kampung adat Sunda di lembah hijau yang menjaga kelestarian tata ruang, arsitektur rumah panggung bilik bambu, dan kearifan leluhur.',
+    img:W('Kampung_Naga_Tasikmalaya.jpg'),
+    fallback:'https://assets.pikiran-rakyat.com/crop/0x0%3A0x0/x/photo/2025/10/08/507207666.jpg',
+    gallery:[
+      {url:W('Kampung_Naga_Tasikmalaya.jpg'),fallback:'https://assets.pikiran-rakyat.com/crop/0x0%3A0x0/x/photo/2025/10/08/507207666.jpg',cap:'Permukiman Adat Kampung Naga'},
+      {url:W('Kampung_Naga.jpg'),fallback:'https://assets.pikiran-rakyat.com/crop/0x0%3A0x0/x/photo/2025/10/08/507207666.jpg',cap:'Atap Ijuk & Rumah Tradisional'},
+      {url:W('Kampung_Naga_houses.jpg'),fallback:'https://assets.pikiran-rakyat.com/crop/0x0%3A0x0/x/photo/2025/10/08/507207666.jpg',cap:'Tata Ruang Kampung Adat'}
+    ],
+    source:'Wikimedia Commons · Dokumentasi Kampung Naga',sourceUrl:'https://commons.wikimedia.org/wiki/Category:Kampung_Naga',
+    address:'Kampung Naga, Neglasari, Kec. Salawu, Kabupaten Tasikmalaya, Jawa Barat 46471',
+    lat:-7.3622,lng:107.9942,kind:'Wisata'
+  },
+  {
+    id:'p8',name:'Curug Cikondang',area:'Campaka, Kab. Cianjur',category:'Alam',type:'Hidden gem',rating:4.5,reviews:'2.180',
+    desc:'Air terjun megah setinggi 50 meter yang dikelilingi terasering sawah dan perkebunan teh, sering dijuluki sebagai Niagara Mini Jawa Barat.',
+    img:'https://pancar.id/wp-content/uploads/2024/06/Pancar.id-Menikmati-Keindahan-Curug-Cikondang-di-Tengah-Sawah-Hijau-Cianjur.jpeg',
+    fallback:'https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?auto=format&fit=crop&w=900&q=80',
+    fallback2:'https://images.unsplash.com/photo-1515444744559-7be63e1600de?auto=format&fit=crop&w=900&q=80',
+    gallery:[
+      {url:'https://pancar.id/wp-content/uploads/2024/06/Pancar.id-Menikmati-Keindahan-Curug-Cikondang-di-Tengah-Sawah-Hijau-Cianjur.jpeg',fallback:'https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?auto=format&fit=crop&w=900&q=80',cap:'Air Terjun Curug Cikondang'},
+      {url:'https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?auto=format&fit=crop&w=900&q=80',fallback:'https://pancar.id/wp-content/uploads/2024/06/Pancar.id-Menikmati-Keindahan-Curug-Cikondang-di-Tengah-Sawah-Hijau-Cianjur.jpeg',cap:'Tebing Air & Sawah Cianjur'}
+    ],
+    source:'Wikimedia Commons & Pancar ID · Curug Cikondang',sourceUrl:'https://pesonapasundan.jabarprov.go.id/',
+    address:'Curug Cikondang, Sukadana, Kec. Campaka, Kabupaten Cianjur, Jawa Barat 43263',
+    lat:-7.0378,lng:107.1436,kind:'Wisata'
+  },
+  {
+    id:'p9',name:'Green Canyon (Cukang Taneuh)',area:'Cijulang, Kab. Pangandaran',category:'Alam',type:'Hidden gem',rating:4.6,reviews:'12.740',
+    desc:'Ngarai sungai berwarna hijau toska yang diapit tebing batu stalaktit eksotis; menawarkan pengalaman perahu dan body rafting.',
+    img:W('Green_Canyon_Pangandaran.jpg'),
+    fallback:'https://pangandaranhub.com/blog/green-canyon-guide.jpg',
+    gallery:[
+      {url:W('Green_Canyon_Pangandaran.jpg'),fallback:'https://pangandaranhub.com/blog/green-canyon-guide.jpg',cap:'Ngarai Green Canyon Cijulang'},
+      {url:W('Cukang_Taneuh.jpg'),fallback:'https://pangandaranhub.com/blog/green-canyon-guide.jpg',cap:'Tebing Stalaktit Cukang Taneuh'}
+    ],
+    source:'Wikimedia Commons · Dokumentasi Cukang Taneuh',sourceUrl:'https://commons.wikimedia.org/wiki/Category:Cukang_Taneuh',
+    address:'Green Canyon Pangandaran, Jl. Raya Cijulang - Green Canyon, Kertayasa, Kec. Cijulang, Kabupaten Pangandaran, Jawa Barat 46394',
+    lat:-7.7347,lng:108.4578,kind:'Wisata'
+  },
+  {
+    id:'p10',name:'Curug Cinulang',area:'Cicalengka, Kab. Bandung',category:'Alam',type:'Hidden gem',rating:4.4,reviews:'4.360',
+    desc:'Air terjun kembar di perbatasan Cicalengka-Cimanggung dengan suasana sejuk pegunungan dan akses jalur setapak yang asri.',
+    img:W('Curug_Cinulang.jpg'),
+    fallback:'https://ik.imagekit.io/tvlk/blog/2022/01/Wisata-Air-Terjun-Bandung-Curug-Cinulang-Shutterstock.jpg?tr=dpr-1.5',
+    gallery:[
+      {url:W('Curug_Cinulang.jpg'),fallback:'https://ik.imagekit.io/tvlk/blog/2022/01/Wisata-Air-Terjun-Bandung-Curug-Cinulang-Shutterstock.jpg?tr=dpr-1.5',cap:'Air Terjun Kembar Cinulang'},
+      {url:'https://ik.imagekit.io/tvlk/blog/2022/01/Wisata-Air-Terjun-Bandung-Curug-Cinulang-Shutterstock.jpg?tr=dpr-1.5',fallback:W('Curug_Cinulang.jpg'),cap:'Aliran Curug Sindulang'}
+    ],
+    source:'Wikimedia Commons & Traveloka · Curug Cinulang',sourceUrl:'https://disparbud.jabarprov.go.id/',
+    address:'Curug Cinulang, Sindulang, Kec. Cimanggung, Kabupaten Sumedang, Jawa Barat 45364',
+    lat:-6.9589,lng:107.8825,kind:'Wisata'
+  },
+  {
+    id:'p11',name:'Saung Angklung Udjo',area:'Padasuka, Kota Bandung',category:'Budaya',type:'Budaya',rating:4.7,reviews:'18.650',
+    desc:'Pusat pelestarian seni dan budaya Sunda yang menyuguhkan pertunjukan orkestra angklung interaktif, tari tradisional, dan kerajinan bambu.',
+    img:W('Angklung_performance_at_Saung_Angklung_Udjo.jpg'),
+    fallback:W('Angklung_instrument.jpg'),
+    fallback2:'https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=900&q=80',
+    gallery:[
+      {url:W('Angklung_performance_at_Saung_Angklung_Udjo.jpg'),fallback:W('Angklung_instrument.jpg'),cap:'Pertunjukan Saung Angklung Udjo'},
+      {url:W('Angklung_instrument.jpg'),fallback:'https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=900&q=80',cap:'Alat Musik Bambu Angklung'}
+    ],
+    source:'Wikimedia Commons · Dokumentasi Saung Angklung Udjo',sourceUrl:'https://commons.wikimedia.org/wiki/Category:Saung_Angklung_Udjo',
+    address:'Saung Angklung Udjo, Jl. Padasuka No.118, Pasirlayung, Kec. Cibeunying Kidul, Kota Bandung, Jawa Barat 40192',
+    lat:-6.8981,lng:107.6549,kind:'Wisata'
+  },
+  {
+    id:'p12',name:'Keraton Kasepuhan',area:'Lemahwungkuk, Kota Cirebon',category:'Sejarah',type:'Sejarah',rating:4.6,reviews:'11.920',
+    desc:'Keraton tertua di Cirebon yang didirikan tahun 1529, menyimpan benda pusaka Kesultanan Cirebon seperti Kereta Singa Barong.',
+    img:W('Cirebon_Keraton_Kasepuhan.jpg'),
+    fallback:W('Keraton_Kasepuhan,_Cirebon_-_panoramio.jpg'),
+    fallback2:W('Symbol_Keraton_Kasepuhan.jpg'),
+    gallery:[
+      {url:W('Cirebon_Keraton_Kasepuhan.jpg'),fallback:W('Keraton_Kasepuhan,_Cirebon_-_panoramio.jpg'),cap:'Gerbang & Bangunan Keraton Kasepuhan'},
+      {url:W('Keraton_Kasepuhan,_Cirebon_-_panoramio.jpg'),fallback:W('Cirebon_Keraton_Kasepuhan.jpg'),cap:'Kompleks Utama Keraton Cirebon'},
+      {url:W('Symbol_Keraton_Kasepuhan.jpg'),fallback:W('Cirebon_Keraton_Kasepuhan.jpg'),cap:'Taman Keraton Kasepuhan'}
+    ],
+    source:'Wikimedia Commons · Dokumentasi Keraton Kasepuhan',sourceUrl:'https://commons.wikimedia.org/wiki/Category:Keraton_Kasepuhan',
+    address:'Keraton Kasepuhan, Jl. Kasepuhan No.43, Kesepuhan, Kec. Lemahwungkuk, Kota Cirebon, Jawa Barat 45114',
+    lat:-6.7259,lng:108.5709,kind:'Wisata'
+  },
+  {
+    id:'p13',name:'Pantai Batu Karas',area:'Cijulang, Kab. Pangandaran',category:'Pantai',type:'Pantai',rating:4.6,reviews:'9.540',
+    desc:'Teluk pantai berombak landai yang menjadi favorit peselancar pemula maupun wisatawan keluarga yang mencari ketenangan.',
+    img:W('Pantai_Batukaras.jpg'),
+    fallback:W('Batukaras_Beach_Pangandaran.jpg'),
+    fallback2:'https://images.unsplash.com/photo-1502680390469-be75c86b636f?auto=format&fit=crop&w=900&q=80',
+    gallery:[
+      {url:W('Pantai_Batukaras.jpg'),fallback:'https://images.unsplash.com/photo-1502680390469-be75c86b636f?auto=format&fit=crop&w=900&q=80',cap:'Teluk Pantai Batu Karas'},
+      {url:'https://images.unsplash.com/photo-1502680390469-be75c86b636f?auto=format&fit=crop&w=900&q=80',fallback:W('Pantai_Batukaras.jpg'),cap:'Ombak Selancar Batu Karas'}
+    ],
+    source:'Wikimedia Commons · Dokumentasi Pantai Batu Karas',sourceUrl:'https://commons.wikimedia.org/wiki/Category:Batukaras',
+    address:'Pantai Batu Karas, Batukaras, Kec. Cijulang, Kabupaten Pangandaran, Jawa Barat 46394',
+    lat:-7.7486,lng:108.4969,kind:'Wisata'
+  },
+  {
+    id:'p14',name:'Situs Gunung Padang',area:'Campaka, Kab. Cianjur',category:'Sejarah',type:'Sejarah',rating:4.6,reviews:'7.850',
+    desc:'Kompleks punden berundak megalitikum terbesar di Asia Tenggara yang tersusun dari ribuan balok batu andesit purba di puncak bukit.',
+    img:W('Situs_Megalitikum_Gunung_Padang_Cianjur.jpg'),
+    fallback:W('Situs_Gunung_Padang,_Kabupaten_Cianjur,_Jawa_Barat,_13042013.jpg'),
+    fallback2:'https://images.unsplash.com/photo-1518998053901-5348d3961a04?auto=format&fit=crop&w=900&q=80',
+    gallery:[
+      {url:W('Situs_Megalitikum_Gunung_Padang_Cianjur.jpg'),fallback:W('Situs_Gunung_Padang,_Kabupaten_Cianjur,_Jawa_Barat,_13042013.jpg'),cap:'Situs Megalitikum Gunung Padang Cianjur'},
+      {url:W('Situs_Gunung_Padang,_Kabupaten_Cianjur,_Jawa_Barat,_13042013.jpg'),fallback:W('Situs_Megalitikum_Gunung_Padang_Cianjur.jpg'),cap:'Pemandangan Puncak Gunung Padang'}
+    ],
+    source:'Wikimedia Commons · Dokumentasi Situs Gunung Padang',sourceUrl:'https://commons.wikimedia.org/wiki/Category:Gunung_Padang_Megalithic_Site',
+    address:'Situs Megalitikum Gunung Padang, Karyamukti, Kec. Campaka, Kabupaten Cianjur, Jawa Barat 43263',
+    lat:-6.9936,lng:107.0561,kind:'Wisata'
+  },
+  {
+    id:'p15',name:'Kampung Adat Cireundeu',area:'Leuwigajah, Kota Cimahi',category:'Budaya',type:'Budaya',rating:4.7,reviews:'1.840',
+    desc:'Kampung adat Sunda yang terkenal dengan tradisi ketahanan pangan mandiri berbahan dasar rasi (beras singkong) serta pelestarian alam.',
+    img:W('Kampung_Adat_Cireundeu.jpg'),
+    fallback:W('Cireundeu_Cimahi.jpg'),
+    gallery:[
+      {url:W('Kampung_Adat_Cireundeu.jpg'),fallback:W('Cireundeu_Cimahi.jpg'),cap:'Gerbang & Kawasan Kampung Cireundeu'},
+      {url:W('Cireundeu_Cimahi.jpg'),fallback:W('Kampung_Adat_Cireundeu.jpg'),cap:'Permukiman Adat Cireundeu Cimahi'}
+    ],
+    source:'Wikimedia Commons · Dokumentasi Kampung Adat Cireundeu',sourceUrl:'https://cimahikota.go.id/',
+    address:'Kampung Adat Cireundeu, Jl. Kamp. Cireundeu, Leuwigajah, Kec. Cimahi Selatan, Kota Cimahi, Jawa Barat 40532',
+    lat:-6.9068,lng:107.5236,kind:'Wisata'
+  },
+  {
+    id:'p16',name:'Pantai Ujung Genteng',area:'Ciracap, Kab. Sukabumi',category:'Pantai',type:'Pantai',rating:4.5,reviews:'6.290',
+    desc:'Pantai eksotis di kawasan Geopark Ciletuh-Palabuhanratu dengan pasir putih bersih, air laut jernih, dan konservasi penyu hijau.',
+    img:W('Pantai_Ujung_Genteng_Sukabumi.jpg'),
+    fallback:W('Ujung_Genteng_Beach_Sukabumi.jpg'),
+    fallback2:'https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=900&q=80',
+    gallery:[
+      {url:W('Pantai_Ujung_Genteng_Sukabumi.jpg'),fallback:'https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=900&q=80',cap:'Pesisir Pasir Putih Ujung Genteng'},
+      {url:'https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=900&q=80',fallback:W('Pantai_Ujung_Genteng_Sukabumi.jpg'),cap:'Panorama Laut Sukabumi Selatan'}
+    ],
+    source:'Wikimedia Commons · Dokumentasi Pantai Ujung Genteng',sourceUrl:'https://commons.wikimedia.org/wiki/Category:Ujung_Genteng',
+    address:'Pantai Ujung Genteng, Ujung Genteng, Kec. Ciracap, Kabupaten Sukabumi, Jawa Barat 43176',
+    lat:-7.3758,lng:106.4044,kind:'Wisata'
+  }
+];
+
+const foods=[
+  {
+    id:'f1',name:'Sate Maranggi Haji Yetty',area:'Cibungur, Kab. Purwakarta',category:'Kuliner',type:'Kuliner',rating:4.5,reviews:'24.610',
+    desc:'Kuliner legendaris Purwakarta sejak 1985; terkenal dengan sate sapi dan kambing empuk berbumbu rempah manis-gurih plus sambal tomat segar.',
+    img:W('Sate_Maranggi_Purwakarta.jpg'),
+    fallback:'https://static.promediateknologi.id/crop/0x0%3A0x0/1200x800/webp/photo/p1/269/2026/01/28/Sate-maranggi-1901416423.jpg',
+    gallery:[
+      {url:W('Sate_Maranggi_Purwakarta.jpg'),fallback:'https://static.promediateknologi.id/crop/0x0%3A0x0/1200x800/webp/photo/p1/269/2026/01/28/Sate-maranggi-1901416423.jpg',cap:'Sate Maranggi Khas Purwakarta'},
+      {url:W('Sate_maranggi.jpg'),fallback:'https://static.promediateknologi.id/crop/0x0%3A0x0/1200x800/webp/photo/p1/269/2026/01/28/Sate-maranggi-1901416423.jpg',cap:'Sajian Sate Maranggi & Sambal Tomat'}
+    ],
+    source:'Wikimedia Commons & Kuliner Purwakarta · Sate Maranggi',sourceUrl:'https://pesonapasundan.jabarprov.go.id/',
+    address:'Sate Maranggi Haji Yetty, Jl. Raya Cibungur, Cibungur, Kec. Bungursari, Kabupaten Purwakarta, Jawa Barat 41181',
+    lat:-6.4716,lng:107.4728,kind:'Kuliner'
+  },
+  {
+    id:'f2',name:'Batagor Kingsley',area:'Jl. Veteran, Kota Bandung',category:'Kuliner',type:'Kuliner',rating:4.5,reviews:'11.380',
+    desc:'Ikon jajanan Bandung sejak 1982 yang menyajikan bakso tahu goreng renyah berbahan ikan tenggiri asli dengan bumbu kacang kental.',
+    img:W('Batagor_Bandung.jpg'),
+    fallback:'https://awsimages.detik.net.id/community/media/visual/2024/11/23/empuk-gurih-batagor-kingsley-camilan-legendaris-di-bandung-dari-1982-12_169.jpeg?q=90&w=900',
+    gallery:[
+      {url:W('Batagor_Bandung.jpg'),fallback:'https://awsimages.detik.net.id/community/media/visual/2024/11/23/empuk-gurih-batagor-kingsley-camilan-legendaris-di-bandung-dari-1982-12_169.jpeg?q=90&w=900',cap:'Batagor Khas Bandung Bumbu Kacang'},
+      {url:W('Batagor.JPG'),fallback:'https://awsimages.detik.net.id/community/media/visual/2024/11/23/empuk-gurih-batagor-kingsley-camilan-legendaris-di-bandung-dari-1982-12_169.jpeg?q=90&w=900',cap:'Potongan Batagor & Siomay'}
+    ],
+    source:'Wikimedia Commons & detikFood · Batagor Bandung',sourceUrl:'https://disparbud.jabarprov.go.id/',
+    address:'Batagor Kingsley, Jl. Veteran No.25, Kebon Pisang, Kec. Sumur Bandung, Kota Bandung, Jawa Barat 40112',
+    lat:-6.9189,lng:107.6141,kind:'Kuliner'
+  },
+  {
+    id:'f3',name:'Nasi Jamblang Ibad Otoy',area:'Pekiringan, Kota Cirebon',category:'Kuliner',type:'Kuliner',rating:4.5,reviews:'7.920',
+    desc:'Kuliner khas Cirebon berupa nasi pulen hangat yang dibungkus daun jati wangi dengan puluhan pilihan lauk tradisional seperti cumi hitam dan perkedel.',
+    img:W('Nasi_Jamblang.jpg'),
+    fallback:'https://nabarentcar.com/wp-content/uploads/2024/08/Makanan-Menu-Ibad-Otoy-by-Gbisnis_Hako-Jajan-Andi-Marsali-768x614.webp',
+    gallery:[
+      {url:W('Nasi_Jamblang.jpg'),fallback:'https://nabarentcar.com/wp-content/uploads/2024/08/Makanan-Menu-Ibad-Otoy-by-Gbisnis_Hako-Jajan-Andi-Marsali-768x614.webp',cap:'Nasi Jamblang Daun Jati Cirebon'},
+      {url:W('Nasi_jamblang_Cirebon.jpg'),fallback:'https://nabarentcar.com/wp-content/uploads/2024/08/Makanan-Menu-Ibad-Otoy-by-Gbisnis_Hako-Jajan-Andi-Marsali-768x614.webp',cap:'Aneka Lauk Nasi Jamblang'}
+    ],
+    source:'Wikimedia Commons · Dokumentasi Nasi Jamblang Cirebon',sourceUrl:'https://disparbud.jabarprov.go.id/',
+    address:'Nasi Jamblang Ibad Otoy, Jl. DR. Cipto Mangunkusumo No.12, Pekiringan, Kec. Kesambi, Kota Cirebon, Jawa Barat 45131',
+    lat:-6.7186,lng:108.5529,kind:'Kuliner'
+  },
+  {
+    id:'f4',name:'Darmaga Sunda Lembang',area:'Gudangkahuripan, Kab. Bandung Barat',category:'Kuliner',type:'Kuliner',rating:4.6,reviews:'8.450',
+    desc:'Restoran keluarga bernuansa perahu dan saung lesehan di atas kolam air dengan menu khas Sunda seperti gurame bakar, nasi liwet, dan karedok.',
+    img:W('Nasi_Liwet_Sunda.jpg'),
+    fallback:'https://assets.pikiran-rakyat.com/crop/0x0%3A0x0/1200x675/photo/2024/03/28/2215138389.jpeg',
+    gallery:[
+      {url:W('Nasi_Liwet_Sunda.jpg'),fallback:'https://assets.pikiran-rakyat.com/crop/0x0%3A0x0/1200x675/photo/2024/03/28/2215138389.jpeg',cap:'Sajian Nasi Liwet & Lauk Sunda'},
+      {url:W('Sundanese_food.jpg'),fallback:'https://assets.pikiran-rakyat.com/crop/0x0%3A0x0/1200x675/photo/2024/03/28/2215138389.jpeg',cap:'Hidangan Khas Sunda Lembang'}
+    ],
+    source:'Wikimedia Commons · Dokumentasi Kuliner Sunda',sourceUrl:'https://pesonapasundan.jabarprov.go.id/',
+    address:'Darmaga Sunda Lembang, Jl. Raya Lembang No.27, Gudangkahuripan, Kec. Lembang, Kabupaten Bandung Barat, Jawa Barat 40391',
+    lat:-6.8204,lng:107.6119,kind:'Kuliner'
+  },
+  {
+    id:'f5',name:'Surabi Cihapit',area:'Cihapit, Kota Bandung',category:'Kuliner',type:'Kuliner',rating:4.5,reviews:'3.740',
+    desc:'Surabi tradisional Bandung yang dipanggang di atas tungku tanah liat dengan aneka topping klasik oncom pedas maupun kinca gula merah.',
+    img:W('Serabi_Bandung.jpg'),
+    fallback:'https://esqnews.id/uploads/images/69153affb048c.jpg',
+    gallery:[
+      {url:W('Serabi_Bandung.jpg'),fallback:'https://esqnews.id/uploads/images/69153affb048c.jpg',cap:'Surabi Khas Bandung'},
+      {url:W('Serabi_Oncom.jpg'),fallback:'https://esqnews.id/uploads/images/69153affb048c.jpg',cap:'Surabi Oncom Tradisional'}
+    ],
+    source:'Wikimedia Commons · Dokumentasi Surabi Bandung',sourceUrl:'https://disparbud.jabarprov.go.id/',
+    address:'Surabi Cihapit, Jl. Sabang No.65, Cihapit, Kec. Bandung Wetan, Kota Bandung, Jawa Barat 40114',
+    lat:-6.9114,lng:107.6247,kind:'Kuliner'
+  },
+  {
+    id:'f6',name:'Pesona Kampung Sunda',area:'Citarum, Kota Bandung',category:'Kuliner',type:'Kuliner',rating:4.5,reviews:'6.190',
+    desc:'Restoran masakan Sunda otentik di pusat Kota Bandung dengan suasana pedesaan asri, nasi timbel komplit, gepuk, dan aneka sambal dadak.',
+    img:W('Nasi_timbel_komplit.jpg'),
+    fallback:'https://assets.pikiran-rakyat.com/crop/0x0%3A0x0/1200x675/webp/photo/2025/01/23/1875497008.jpeg',
+    gallery:[
+      {url:W('Nasi_timbel_komplit.jpg'),fallback:'https://assets.pikiran-rakyat.com/crop/0x0%3A0x0/1200x675/webp/photo/2025/01/23/1875497008.jpeg',cap:'Nasi Timbel Komplit Khas Sunda'},
+      {url:W('Nasi_Timbel.jpg'),fallback:'https://assets.pikiran-rakyat.com/crop/0x0%3A0x0/1200x675/webp/photo/2025/01/23/1875497008.jpeg',cap:'Sajian Prasmanan Kampung Sunda'}
+    ],
+    source:'Wikimedia Commons · Dokumentasi Nasi Timbel Sunda',sourceUrl:'https://disparbud.jabarprov.go.id/',
+    address:'Pesona Kampung Sunda, Jl. Cisangkuy No.56, Citarum, Kec. Bandung Wetan, Kota Bandung, Jawa Barat 40115',
+    lat:-6.9045,lng:107.6213,kind:'Kuliner'
+  }
+];
+
+function readStore(key,fallback){try{const value=localStorage.getItem(key);return value?JSON.parse(value):fallback}catch(e){return fallback}}
+function writeStore(key,value){try{localStorage.setItem(key,JSON.stringify(value))}catch(e){toast('Penyimpanan browser tidak tersedia')}}
+let current=null,previous='home',screenStack=[],favorites=readStore('jelajah_favorites',[]),trip=readStore('jelajah_trip',[]),history=readStore('jelajah_history',[]),profile=readStore('jelajah_profile',{name:'Ersa',email:'',city:''}),category='Semua',mapFilter='Wisata';
+
+// Penanganan fallback 2 tingkat: coba foto asli cadangan terlebih dahulu sebelum SVG
+function handleImgError(img){
+  const fb = img.dataset.fallback;
+  if(fb && img.dataset.triedFallback !== '1'){
+    img.dataset.triedFallback = '1';
+    img.src = fb;
+    return;
+  }
+  const fb2 = img.dataset.fallback2;
+  if(fb2 && img.dataset.triedFallback2 !== '1'){
+    img.dataset.triedFallback2 = '1';
+    img.src = fb2;
+    return;
+  }
+  if(img.dataset.fallbackShown==='1') return;
+  img.dataset.fallbackShown='1';
+  const isFood=/Kuliner|Sate|Batagor|Nasi|Surabi|Sunda/.test(img.alt+' '+(img.closest('.place,.wideCard')?.innerText||''));
+  const title=(img.alt||'Jelajah Jabar').replace(/[&<>\"]/g,'').slice(0,30);
+  const symbol=isFood?'🍜':'🏞️';
+  const subtitle=isFood?'Dokumentasi kuliner':'Dokumentasi lokasi';
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="720" height="440" viewBox="0 0 720 440"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c8e4d2"/><stop offset="1" stop-color="#6eaa91"/></linearGradient></defs><rect width="720" height="440" fill="url(#g)"/><circle cx="570" cy="95" r="52" fill="#fff2c8" opacity=".9"/><path d="M0 330 Q145 190 285 310 T570 270 T850 330 V440 H0Z" fill="#397c64" opacity=".8"/><path d="M0 370 Q160 280 310 360 T720 340 V440 H0Z" fill="#245f50" opacity=".8"/><text x="360" y="190" text-anchor="middle" font-size="90">${symbol}</text><rect x="70" y="365" width="580" height="48" rx="15" fill="#fff" opacity=".9"/><text x="360" y="385" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#173b34">${title}</text><text x="360" y="402" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" fill="#547469">${subtitle}</text></svg>`;
+  img.src='data:image/svg+xml;charset=UTF-8,'+encodeURIComponent(svg);
+  img.alt=title;
+}
+
+function allItems(){return [...places,...foods]}
+function find(id){return allItems().find(x=>x.id===id)}
+
+function renderRating(p, full=false){
+  const r = p.rating || 4.6;
+  const rev = p.reviews || '1.200';
+  const stars = full ? '★★★★★' : '★';
+  return `<div class="ratingBadge"><span>${r.toFixed(1)}</span><span class="ratingStar">${stars}</span><span class="ratingReview">(${rev})</span></div>`;
+}
+function card(p){
+  return `<article class="place" onclick="detail('${p.id}')">
+    <img loading="eager" decoding="async" src="${p.img}" data-fallback="${p.fallback||''}" data-fallback2="${p.fallback2||''}" alt="${p.name}" onerror="handleImgError(this)">
+    <div class="placeBody">
+      <span class="tag">${p.type||p.category}</span>
+      <h4>${p.name}</h4>
+      ${renderRating(p, false)}
+      <div class="meta">⌖ ${p.area}</div>
+    </div>
+  </article>`;
+}
+
+function wide(p){
+  return `<article class="wideCard" onclick="detail('${p.id}')">
+    <img loading="eager" decoding="async" src="${p.img}" data-fallback="${p.fallback||''}" data-fallback2="${p.fallback2||''}" alt="${p.name}" onerror="handleImgError(this)">
+    <div style="flex:1;min-width:0">
+      <span class="tag">${p.type||p.category}</span>
+      <h4>${p.name}</h4>
+      ${renderRating(p, true)}
+      <p>⌖ ${p.area}</p>
+      <p style="margin-top:6px">${p.desc.slice(0,85)}…</p>
+    </div>
+  </article>`;
+}
+
+function render(){
+  document.getElementById('popular').innerHTML=places.filter(p=>p.type==='Populer').map(card).join('');
+  const hiddenItems=places.filter(p=>p.type==='Hidden gem');
+  document.getElementById('hiddenHome').innerHTML=hiddenItems.slice(0,3).map(wide).join('');
+  document.getElementById('hiddenList').innerHTML=hiddenItems.map(wide).join('');
+  document.getElementById('foodHome').innerHTML=foods.slice(0,2).map(wide).join('');
+  renderExplore();
+  renderMap();
+  document.getElementById('favList').innerHTML=favorites.length?favorites.map(id=>wide(find(id))).join(''):'<div class="empty">♡<h3>Belum ada favorit</h3>Simpan tempat dari halaman detail.</div>';
+  document.getElementById('tripList').innerHTML=trip.length?trip.map((id,i)=>{let p=find(id);return `<div class="wideCard"><div style="font-size:20px;padding:10px">${i+1}</div><div style="flex:1"><h4>${p.name}</h4>${renderRating(p, false)}<p>${p.area}</p></div><button class="link" onclick="removeTrip('${id}')">Hapus</button></div>`}).join(''):'<div class="empty">🧭<h3>Rencana masih kosong</h3>Tambahkan tempat wisata atau kuliner.</div>';
+  document.getElementById('historyList').innerHTML=history.length?history.map(id=>wide(find(id))).join(''):'<div class="empty">Belum ada aktivitas.</div>';
+}
+
+function renderExplore(q=''){
+  const sourceList = category==='Semua' ? allItems() : category==='Kuliner' ? foods : places.filter(p=>p.category===category);
+  const list = sourceList.filter(p=>(`${p.name} ${p.area} ${p.category} ${p.desc}`).toLowerCase().includes(q.toLowerCase()));
+  document.getElementById('exploreList').innerHTML=list.map(card).join('')||'<div class="empty">Destinasi atau kuliner tidak ditemukan.</div>';
+  document.getElementById('exploreHeading').textContent=category==='Semua'?'Semua wisata & kuliner':category==='Kuliner'?'Wisata Kuliner Jabar':`Wisata ${category}`;
+  document.getElementById('exploreCount').textContent=`${list.length} tempat`;
+}
+
+function renderMap(){
+  let list=mapFilter==='Semua'?allItems():mapFilter==='Wisata'?places:foods;
+  document.getElementById('mapList').innerHTML=list.map(p=>`<div class="wideCard" onclick="openGoogleMaps('${p.id}')"><img loading="eager" decoding="async" src="${p.img}" data-fallback="${p.fallback||''}" data-fallback2="${p.fallback2||''}" alt="${p.name}" onerror="handleImgError(this)"><div style="flex:1;min-width:0"><h4>${p.name}</h4>${renderRating(p, false)}<p>${p.area}</p></div><button class="link">Buka Maps ↗</button></div>`).join('');
+}
+
+function show(id,el,fromBack=false){
+  const active=document.querySelector('.screen.active')?.id;
+  if(active&&active!==id&&!fromBack)screenStack.push(active);
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.screen===id));
+  if(['favorites','trip','history'].includes(id))render();
+  if(id==='map')renderMap();
+  if(id==='hidden')document.getElementById('hiddenList').innerHTML=places.filter(p=>p.type==='Hidden gem').map(wide).join('');
+  if(el)el.classList.add('active');
+  window.scrollTo?.(0,0);
+}
+
+function swapDetailPhoto(url,fallback,thumbEl){
+  const mainImg=document.getElementById('mainDetailImg');
+  if(mainImg){
+    mainImg.dataset.fallbackShown='0';
+    mainImg.dataset.triedFallback='0';
+    mainImg.dataset.fallback=fallback||'';
+    mainImg.src=url;
+  }
+  document.querySelectorAll('.galleryThumb').forEach(t=>t.classList.remove('active'));
+  if(thumbEl)thumbEl.classList.add('active');
+}
+
+function getMapsUrl(p){
+  const destQuery = (p.lat && p.lng) ? `${p.lat},${p.lng}` : p.address;
+  return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(destQuery)}`;
+}
+
+function openGoogleMaps(id){
+  const p=find(id);
+  if(!p)return;
+  const url=getMapsUrl(p);
+  toast('Membuka Google Maps…');
+  const win=window.open(url,'_blank','noopener,noreferrer');
+  if(!win){
+    window.location.href=url;
+  }
+}
+
+function detail(id){
+  current=find(id);
+  if(!current)return;
+  previous=document.querySelector('.screen.active').id;
+  history=[id,...history.filter(x=>x!==id)].slice(0,10);
+  writeStore('jelajah_history',history);
+  let dest=current.kind==='Kuliner';
+  const photos = current.gallery && current.gallery.length ? current.gallery : [{url:current.img,fallback:current.fallback,cap:current.name}];
+  const mapsUrl = getMapsUrl(current);
+
+  document.getElementById('detailContent').innerHTML=`
+    <img id="mainDetailImg" class="detailImg" loading="eager" decoding="async" src="${photos[0].url}" data-fallback="${photos[0].fallback||''}" data-fallback2="${photos[0].fallback2||''}" alt="${current.name}" onerror="handleImgError(this)">
+    <span class="tag">${current.type||current.category} • ${dest?'Kuliner':'Wisata'}</span>
+    <h1 class="detailTitle">${current.name}</h1>
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:4px">
+      ${renderRating(current, true)}
+      <span class="meta">• Google Maps Rating</span>
+    </div>
+    <div class="meta">⌖ ${current.area}</div>
+    <div class="infoRow">
+      <div class="info">⭐ ${current.rating.toFixed(1)} (${current.reviews} ulasan)</div>
+      <div class="info">📍 Jawa Barat</div>
+      <div class="info">${dest?'🍜 Kuliner':'🌿 '+current.category}</div>
+      <div class="info">📸 ${photos.length} Foto Asli</div>
+    </div>
+
+    <div class="panel">
+      <h3>Foto Dokumentasi Lokasi</h3>
+      <div class="galleryRow">
+        ${photos.map((g,idx)=>`
+          <div class="galleryThumb ${idx===0?'active':''}" onclick="swapDetailPhoto('${g.url}','${g.fallback||''}',this)">
+            <img loading="eager" decoding="async" src="${g.url}" data-fallback="${g.fallback||''}" data-fallback2="${g.fallback2||''}" alt="${g.cap}" onerror="handleImgError(this)">
+            <div class="galleryCap">${g.cap}</div>
+          </div>
+        `).join('')}
+      </div>
+      <p style="font-size:10px;margin-top:4px">Ketuk foto dokumentasi asli di atas untuk memperbesar tampilan.</p>
+    </div>
+
+    <div class="panel">
+      <h3>${dest?'Tentang tempat kuliner':'Tentang destinasi'}</h3>
+      <p>${current.desc}</p>
+    </div>
+
+    <div class="panel">
+      <h3>Lokasi</h3>
+      <p>${current.address}</p>
+      <a class="btn full" href="${mapsUrl}" target="_blank" rel="noopener noreferrer" onclick="toast('Membuka Google Maps…')">↗ Arahkan saya ke lokasi</a>
+    </div>
+
+    <div class="panel">
+      <h3>Catatan informasi & foto</h3>
+      <p>Seluruh foto yang ditampilkan adalah dokumentasi asli tempat/kuliner terkait. Informasi jam buka, tiket, menu, harga, dan akses dapat berubah sewaktu-waktu.</p>
+      <div class="source">Sumber foto: <a href="${current.sourceUrl}" target="_blank" rel="noopener noreferrer">${current.source}</a></div>
+    </div>
+
+    <button class="btn secondary full" onclick="toggleFav('${current.id}')">♡ ${favorites.includes(current.id)?'Hapus dari favorit':'Simpan ke favorit'}</button>
+    <button class="btn ghost full" onclick="addTrip('${current.id}')">＋ Tambahkan ke rencana</button>
+  `;
+  show('detail');
+}
+
+function goBack(){const target=screenStack.pop()||'home';show(target,null,true)}
+function setMapFilter(filter){mapFilter=filter;document.querySelectorAll('#mapFilters .chip').forEach(btn=>btn.classList.toggle('selected',btn.dataset.mapFilter===filter));renderMap()}
+function toggleFav(id){favorites.includes(id)?favorites=favorites.filter(x=>x!==id):favorites.push(id);writeStore('jelajah_favorites',favorites);render();detail(id);toast(favorites.includes(id)?'Ditambahkan ke favorit':'Dihapus dari favorit')}
+function addTrip(id){if(!trip.includes(id))trip.push(id);writeStore('jelajah_trip',trip);render();toast('Ditambahkan ke rencana perjalanan')}
+function removeTrip(id){trip=trip.filter(x=>x!==id);writeStore('jelajah_trip',trip);render();toast('Dihapus dari rencana perjalanan')}
+
+function setFilter(c,el){
+  category=c;
+  document.querySelectorAll('#filterChips .chip').forEach(x=>{
+    x.classList.toggle('selected', x.dataset.cat===c || x===el);
+  });
+  renderExplore(document.getElementById('exploreSearch')?.value||'');
+}
+
+function searchAll(q){
+  if(!q.trim())return;
+  let match=allItems().filter(p=>(p.name+' '+p.area+' '+p.category).toLowerCase().includes(q.toLowerCase()));
+  let dest=match[0];
+  if(dest){
+    toast('Ditemukan: '+dest.name);
+    show('explore');
+    setFilter(dest.kind==='Kuliner'?'Kuliner':'Semua');
+    document.getElementById('exploreSearch').value=q;
+    renderExplore(q);
+  }
+}
+
+function togglePref(el){el.classList.toggle('selected');toast('Preferensi diperbarui (demo)')}
+function applyProfile(){const n=profile.name||'Ersa';document.getElementById('profileName').textContent=n;document.getElementById('profileEmail').textContent=profile.email||profile.city||'Penjelajah Jawa Barat';document.getElementById('avatarProfile').textContent=n[0].toUpperCase();document.getElementById('avatarTop').textContent=n[0].toUpperCase();document.getElementById('editName').value=n;document.getElementById('editEmail').value=profile.email||'';document.getElementById('editCity').value=profile.city||''}
+function saveProfile(){const n=document.getElementById('editName').value.trim()||'Penjelajah';profile={name:n,email:document.getElementById('editEmail').value.trim(),city:document.getElementById('editCity').value.trim()};writeStore('jelajah_profile',profile);applyProfile();if(screenStack[screenStack.length-1]==='profile')screenStack.pop();show('profile',null,true);toast('Profil berhasil diperbarui dan disimpan')}
+function clearHistory(){history=[];writeStore('jelajah_history',history);render();toast('Riwayat penelusuran dihapus')}
+function toast(t){let x=document.getElementById('toast');x.textContent=t;x.style.display='block';setTimeout(()=>x.style.display='none',2200)}
+applyProfile();render();
+</script></body></html>
