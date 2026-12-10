@@ -113,7 +113,19 @@
 <section id="notifications" class="screen"><button class="back" onclick="goBack()">‹</button><div class="eyebrow">Stay updated</div><h1 class="h1">Notifikasi</h1><div class="panel"><div class="setting">Rekomendasi destinasi <input class="switch" type="checkbox" checked></div><div class="setting">Info promo & event wisata <input class="switch" type="checkbox"></div><div class="setting">Pengingat rencana perjalanan <input class="switch" type="checkbox" checked></div><div class="setting">Pembaruan informasi lokasi <input class="switch" type="checkbox" checked></div></div><p class="smallNote">Pengaturan notifikasi hanya simulasi untuk prototype.</p></section>
 <section id="help" class="screen"><button class="back" onclick="goBack()">‹</button><div class="eyebrow">Help center</div><h1 class="h1">Pusat bantuan</h1><div class="panel"><h3>Bagaimana membuka arah lokasi?</h3><p>Pilih destinasi atau tempat makan, tekan tombol “Arahkan saya ke lokasi”, lalu Google Maps akan langsung terbuka dengan tujuan yang dipilih.</p></div><div class="panel"><h3>Apakah informasi selalu terbaru?</h3><p>Informasi dasar tempat dikurasi dari sumber pariwisata, pemerintah, dan direktori bisnis. Jam, harga, akses, dan kondisi lapangan harus dikonfirmasi lagi.</p></div><div class="panel"><h3>Tips keselamatan</h3><p>Periksa cuaca dan kondisi jalan, ikuti arahan pengelola, jangan memasuki area terlarang, simpan kontak darurat, dan bagikan rencana perjalanan kepada orang terdekat.</p></div><button class="btn secondary full" onclick="toast('Demo: pusat bantuan dibuka')">Hubungi bantuan (demo)</button></section>
 <section id="about" class="screen"><button class="back" onclick="goBack()">‹</button><div class="eyebrow">About us</div><h1 class="h1">Jelajah Jabar</h1><div class="panel"><h3>Temukan, rencanakan, jelajahi.</h3><p>Jelajah Jabar adalah konsep aplikasi wisata untuk membantu pengguna menemukan destinasi dan kuliner di Jawa Barat, memahami informasi dasar, menyimpan tempat, menyusun rencana, dan membuka navigasi.</p></div><div class="panel"><h3>Sumber referensi & foto</h3><p>Data destinasi: Pesona Pasundan, Indonesia Travel, Jadesta, publikasi Disparbud dan BPS. Seluruh foto menggunakan dokumentasi asli lokasi dari Wikimedia Commons & sumber resmi terkait.</p><p class="source"><a href="https://pesonapasundan.jabarprov.go.id/" target="_blank">Pesona Pasundan</a> · <a href="https://www.indonesia.travel/id/id/destination/java/west-java/" target="_blank">Indonesia Travel</a> · <a href="https://jadesta.kemenpar.go.id/" target="_blank">Jadesta</a></p></div><div class="panel"><h3>Versi aplikasi</h3><p>Prototype 2.2 • Desain konsep UAS IMK • Kelompok 5 Pariwisata</p></div></section>
-<section id="login" class="screen"><div class="eyebrow">Selamat datang</div><h1 class="h1">Masuk ke Jelajah Jabar</h1><p class="sub">Simpan tempat favorit dan rencanakan perjalananmu.</p><label>Email</label><input class="field" type="email" placeholder="nama@email.com"><label>Kata sandi</label><input class="field" type="password" placeholder="Kata sandi"><button class="btn full" onclick="toast('Demo: login berhasil disimulasikan');show('home')">Masuk</button><button class="btn secondary full" onclick="toast('Demo: pendaftaran berhasil disimulasikan')">Buat akun</button></section>
+<section id="login" class="screen">
+  <div class="eyebrow">Selamat datang</div>
+  <h1 class="h1">Masuk ke Jelajah Jabar</h1>
+  <p class="sub">Simpan tempat favorit dan rencanakan perjalananmu.</p>
+  <label>Nama (opsional saat daftar)</label>
+  <input id="loginName" class="field" type="text" placeholder="Contoh: Naufal">
+  <label>Email</label>
+  <input id="loginEmail" class="field" type="email" placeholder="nama@email.com">
+  <label>Kata sandi</label>
+  <input id="loginPass" class="field" type="password" placeholder="Kata sandi">
+  <button class="btn full" onclick="loginUser(false)">Masuk</button>
+  <button class="btn secondary full" onclick="loginUser(true)">Buat akun</button>
+</section>
 
 <!-- BOTTOM NAVIGATION (4 Tab Utama: Beranda, Wisata, Peta, Profil) -->
 <nav class="nav">
@@ -654,6 +666,21 @@ function searchAll(q){
 
 function togglePref(el){el.classList.toggle('selected');toast('Preferensi diperbarui (demo)')}
 function applyProfile(){const n=profile.name||'Ersa';document.getElementById('profileName').textContent=n;document.getElementById('profileEmail').textContent=profile.email||profile.city||'Penjelajah Jawa Barat';document.getElementById('avatarProfile').textContent=n[0].toUpperCase();document.getElementById('avatarTop').textContent=n[0].toUpperCase();document.getElementById('editName').value=n;document.getElementById('editEmail').value=profile.email||'';document.getElementById('editCity').value=profile.city||''}
+function loginUser(isRegister){
+  const email = document.getElementById('loginEmail').value.trim();
+  const pass = document.getElementById('loginPass').value.trim();
+  const inputName = document.getElementById('loginName').value.trim();
+  if(!email || !pass){
+    toast('Masukkan email dan kata sandi terlebih dahulu');
+    return;
+  }
+  const derivedName = inputName || email.split('@')[0].replace(/[._-]+/g,' ').replace(/\b\w/g,c=>c.toUpperCase());
+  profile = { name: derivedName, email: email, city: profile.city || '' };
+  writeStore('jelajah_profile', profile);
+  applyProfile();
+  toast(isRegister ? 'Akun berhasil dibuat & masuk' : 'Berhasil masuk sebagai ' + derivedName);
+  show('home');
+}
 function saveProfile(){const n=document.getElementById('editName').value.trim()||'Penjelajah';profile={name:n,email:document.getElementById('editEmail').value.trim(),city:document.getElementById('editCity').value.trim()};writeStore('jelajah_profile',profile);applyProfile();if(screenStack[screenStack.length-1]==='profile')screenStack.pop();show('profile',null,true);toast('Profil berhasil diperbarui dan disimpan')}
 function clearHistory(){history=[];writeStore('jelajah_history',history);render();toast('Riwayat penelusuran dihapus')}
 function toast(t){let x=document.getElementById('toast');x.textContent=t;x.style.display='block';setTimeout(()=>x.style.display='none',2200)}
